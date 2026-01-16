@@ -1,0 +1,169 @@
+/* --- 1. Variables & Base --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+$bg-body: #F8F9FA;
+$bg-surface: #FFFFFF;
+$primary: #0F172A;
+$accent: #2563EB;
+$text-secondary: #64748B;
+$border-color: #E2E8F0;
+$radius: 12px;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: $bg-body;
+    font-family: 'Inter', sans-serif;
+    color: $primary;
+    line-height: 1.5;
+}
+
+a { text-decoration: none; color: inherit; transition: 0.2s; }
+button { font-family: inherit; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+
+/* --- 2. Partner Bar --- */
+.partner-bar {
+    background: #111; color: white; padding: 8px 0; font-size: 0.85rem; text-align: center;
+    .container { display: flex; justify-content: center; gap: 20px; align-items: center; }
+    strong { color: #fff; font-weight: 800; }
+    .partner-link { color: #FBBF24; border-bottom: 1px dotted #FBBF24; &:hover { color: white; border-bottom-color: white; } i { margin-left: 5px; font-size: 0.75rem; } }
+}
+
+/* --- 3. Header --- */
+.header {
+    background: $bg-surface; border-bottom: 1px solid $border-color; padding: 15px 0; position: sticky; top: 0; z-index: 1000;
+    .header-inner { display: flex; justify-content: space-between; align-items: center; }
+
+    .logo-block {
+        display: flex; flex-direction: column;
+        .logo { font-size: 1.8rem; font-weight: 800; letter-spacing: -1px; }
+        .geo-tag { font-size: 0.75rem; color: $text-secondary; margin-top: 2px; i { color: $accent; } }
+    }
+
+    .main-nav { display: flex; gap: 30px; a { font-weight: 600; font-size: 0.95rem; &:hover { color: $accent; } } }
+
+    .contacts {
+        display: flex; align-items: center; gap: 20px;
+        .phones-block {
+            display: flex; flex-direction: column; text-align: right;
+            .phone-link { font-weight: 700; font-size: 1rem; &.sub-phone { font-size: 0.85rem; color: $text-secondary; } &:hover { color: $accent; } }
+        }
+        .btn-cta { background: transparent; border: 2px solid $primary; padding: 10px 20px; border-radius: 50px; font-weight: 700; cursor: pointer; transition: 0.3s; &:hover { background: $primary; color: white; } }
+    }
+}
+
+/* --- 4. Hero --- */
+.seo-hero {
+    text-align: center; padding: 60px 0 40px;
+    h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 15px; letter-spacing: -1px; }
+    .seo-subtitle { font-size: 1.1rem; color: $text-secondary; max-width: 700px; margin: 0 auto 30px; }
+    .tags-cloud { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; a { background: #DBEAFE; color: $accent; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; &:hover { background: $accent; color: white; } } }
+}
+
+/* --- 5. Catalog --- */
+.catalog-wrapper { padding: 40px 0 60px; }
+.category-tabs {
+    display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap;
+    .cat-btn { background: white; border: 1px solid $border-color; padding: 12px 25px; border-radius: 50px; font-weight: 600; color: $text-secondary; cursor: pointer; transition: 0.3s; &:hover, &.active { background: $accent; color: white; border-color: $accent; box-shadow: 0 4px 12px rgba(37,99,235,0.3); } }
+}
+
+.tab-content { display: none; animation: fadeIn 0.5s ease; &.active { display: block; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+
+.product-card {
+    background: white; border: 1px solid $border-color; border-radius: $radius; overflow: hidden; position: relative; transition: 0.3s; display: flex; flex-direction: column;
+    &:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: rgba(37,99,235,0.3); }
+
+    .badge { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: white; &.hit { background: #F59E0B; } &.new { background: #10B981; } &.sale { background: #EF4444; } &.premium { background: $primary; } }
+
+    img { width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid $border-color; }
+
+    .card-info {
+        padding: 20px; flex-grow: 1; display: flex; flex-direction: column;
+        h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+        .desc { font-size: 0.85rem; color: $text-secondary; margin-bottom: 20px; line-height: 1.4; flex-grow: 1; }
+        .price { font-size: 1.4rem; font-weight: 800; margin-bottom: 15px; }
+        .btn-buy { width: 100%; padding: 12px; background: transparent; border: 2px solid $accent; border-radius: 8px; color: $accent; font-weight: 600; cursor: pointer; transition: 0.2s; text-transform: uppercase; font-size: 0.9rem; &:hover { background: $accent; color: white; } }
+    }
+}
+
+/* --- 6. Features Split (New) --- */
+.features-split {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 80px;
+    .feature-box {
+        padding: 40px; border-radius: 20px;
+        &.silence {
+            background: white; border: 1px solid $border-color;
+            .icon-wrap { width: 60px; height: 60px; background: #F1F5F9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 1.5rem; color: $accent; }
+            .check-list li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; &::before { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: #10B981; } }
+        }
+        &.map-bg {
+            background: linear-gradient(135deg, $primary 0%, #1E293B 100%); color: white;
+            .badge-geo { display: inline-block; background: $accent; padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 15px; }
+            h2 { color: white; } p { color: #94A3B8; margin-bottom: 25px; }
+            .case-study { background: rgba(255,255,255,0.1); padding: 15px; border-radius: 12px; display: flex; align-items: flex-start; gap: 15px; i { font-size: 1.5rem; color: #38BDF8; margin-top: 5px; } .case-text strong { color: #38BDF8; display: block; } .case-text span { font-size: 0.9rem; color: #CBD5E1; } }
+        }
+    }
+}
+
+/* --- 7. Process Section (New) --- */
+.process-section {
+    padding: 0 0 80px;
+    .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 50px; font-weight: 800; }
+    .process-steps {
+        display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative;
+        &::before { content: ''; position: absolute; top: 40px; left: 50px; right: 50px; height: 2px; background: $border-color; z-index: 0; }
+    }
+    .step-card {
+        position: relative; z-index: 1; text-align: center;
+        .step-icon { width: 80px; height: 80px; margin: 0 auto 20px; background: white; border: 2px solid $border-color; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.3s; svg { width: 32px; height: 32px; stroke: $text-secondary; transition: 0.3s; } }
+        h3 { font-size: 1.1rem; margin-bottom: 10px; font-weight: 700; }
+        p { font-size: 0.85rem; color: $text-secondary; line-height: 1.4; }
+        &:hover .step-icon { border-color: $accent; transform: translateY(-5px); svg { stroke: $accent; } }
+    }
+}
+
+/* --- 8. Form Section --- */
+.form-section {
+    background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); color: white; padding: 80px 0;
+    .form-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .form-text h2 { font-size: 2.5rem; margin-bottom: 20px; color: white; }
+    .form-text p { color: #94A3B8; font-size: 1.1rem; margin-bottom: 30px; }
+    .features li { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; i { color: $accent; font-size: 1.2rem; } }
+    .main-form {
+        background: white; padding: 40px; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        .input-group { margin-bottom: 20px; display: flex; gap: 15px; }
+        input, select { width: 100%; padding: 15px; border: 1px solid $border-color; border-radius: 8px; font-size: 1rem; background: $bg-body; &:focus { border-color: $accent; outline: none; background: white; } }
+        .submit-btn { width: 100%; background: $accent; color: white; border: none; padding: 18px; font-size: 1.1rem; font-weight: 700; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 15px; &:hover { background: darken($accent, 5%); } }
+        .policy { display: block; text-align: center; font-size: 0.75rem; color: $text-secondary; }
+    }
+}
+
+/* --- 9. Footer --- */
+.footer-seo {
+    background: $primary; color: #94A3B8; padding: 60px 0 20px;
+    .seo-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; margin-bottom: 50px; }
+    h3 { color: white; font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+    p, li { font-size: 0.9rem; margin-bottom: 10px; }
+    a { transition: 0.2s; &:hover { color: $accent; } }
+    i { color: $accent; margin-right: 8px; }
+    .copyright { text-align: center; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+}
+
+/* --- 10. Mobile --- */
+@media (max-width: 900px) {
+    .partner-bar .container { flex-direction: column; gap: 5px; }
+    .header .header-inner { flex-direction: column; gap: 15px; align-items: flex-start; }
+    .header .contacts { width: 100%; justify-content: space-between; .phones-block { display: none; } }
+    .main-nav { overflow-x: auto; width: 100%; padding-bottom: 5px; }
+
+    .features-split, .form-wrapper, .seo-columns { grid-template-columns: 1fr; }
+
+    .process-steps { grid-template-columns: 1fr; gap: 30px; &::before { display: none; } }
+    .step-card { display: flex; text-align: left; align-items: center; gap: 20px; border: 1px solid $border-color; padding: 15px; border-radius: 12px; .step-icon { margin: 0; } }
+
+    .main-form .input-group { flex-direction: column; }
+}
